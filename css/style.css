@@ -1,0 +1,800 @@
+/* ============================================================
+   Spendly — style.css
+   Mobile-first, CSS custom properties for light/dark theming
+
+   Minor Third type scale (ratio 1.200) — base 16px
+   xs:   11.1px  (16 / 1.2²)
+   sm:   13.3px  (16 / 1.2)
+   base: 16px
+   md:   19.2px  (16 * 1.2)
+   lg:   23px    (16 * 1.2²)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ============================================================
+   1. CSS Custom Properties — Light Mode
+   ============================================================ */
+:root {
+  --bg: linear-gradient(135deg, #B8EDD8 0%, #DFF6EC 40%, #F5FFFC 100%) fixed;
+
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --card-border: 1px solid rgba(255, 255, 255, 0.6);
+  --card-shadow: 0 8px 32px rgba(62, 180, 140, 0.10);
+  --card-radius: 24px;
+
+  --text-primary: #0F3D2E;
+  --text-secondary: #4BA888;
+
+  --accent: #3EC99A;
+  --accent-dark: #28A878;
+  --accent-btn: linear-gradient(135deg, #3EC99A, #28A878);
+
+  --input-bg: rgba(255, 255, 255, 0.65);
+  --input-border: 1px solid rgba(100, 200, 160, 0.3);
+  --input-radius: 12px;
+
+  --error: #E05A5A;
+
+  --badge-food-bg: rgba(62, 201, 154, 0.15);
+  --badge-food-text: #1A8C60;
+  --badge-transport-bg: rgba(91, 184, 212, 0.15);
+  --badge-transport-text: #1A6A8C;
+  --badge-fun-bg: rgba(244, 169, 106, 0.15);
+  --badge-fun-text: #A0581A;
+  --badge-neutral-bg: rgba(150, 120, 220, 0.12);
+  --badge-neutral-text: #5A3A9A;
+
+  --transition: 0.25s ease;
+  --header-height: 60px;
+}
+
+/* ============================================================
+   2. CSS Custom Properties — Dark Mode
+   ============================================================ */
+body.dark {
+  --bg: linear-gradient(135deg, #0A1F17 0%, #0D1F1A 55%, #111C18 100%) fixed;
+
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --card-border: 1px solid rgba(255, 255, 255, 0.09);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+
+  --text-primary: #E8FFF6;
+  --text-secondary: #3A6B57;
+
+  --input-bg: rgba(255, 255, 255, 0.07);
+  --input-border: 1px solid rgba(255, 255, 255, 0.12);
+
+  --error: #F07070;
+
+  --badge-food-bg: rgba(62, 201, 154, 0.12);
+  --badge-food-text: #5DDBA8;
+  --badge-transport-bg: rgba(91, 184, 212, 0.12);
+  --badge-transport-text: #6CC4E0;
+  --badge-fun-bg: rgba(244, 169, 106, 0.12);
+  --badge-fun-text: #F4B87A;
+  --badge-neutral-bg: rgba(150, 120, 220, 0.10);
+  --badge-neutral-text: #B09AE0;
+}
+
+/* ============================================================
+   3. Reset & Base
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   4. Header
+   ============================================================ */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: var(--card-border);
+  height: var(--header-height);
+  transition: background var(--transition);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+  height: 100%;
+}
+
+.app-title {
+  font-size: 19.2px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--text-primary);
+  transition: color var(--transition);
+}
+
+.theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: var(--input-border);
+  border-radius: 20px;
+  background: var(--input-bg);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13.3px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1;
+  transition: background var(--transition), transform 0.15s ease;
+}
+
+.theme-toggle-btn:hover { background: rgba(62, 201, 154, 0.18); }
+.theme-toggle-btn:active { transform: scale(0.97); }
+.theme-icon { font-size: 16px; pointer-events: none; }
+.theme-label { pointer-events: none; }
+
+/* ============================================================
+   5. Main layout — mobile first
+   ============================================================ */
+.app-main {
+  padding: 16px;
+}
+
+.app-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   6. Card base
+   ============================================================ */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 20px;
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Shared heading style */
+.card-title,
+.total-card__heading,
+.tx-title {
+  font-size: 11.1px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  transition: color var(--transition);
+}
+
+.card-title { margin-bottom: 14px; }
+
+/* ============================================================
+   7. Transaction Form
+   ============================================================ */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field label {
+  font-size: 11.1px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.3px;
+  transition: color var(--transition);
+}
+
+.form-field input,
+.form-field select {
+  background: var(--input-bg);
+  border: var(--input-border);
+  border-radius: var(--input-radius);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  outline: none;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color var(--transition), background var(--transition), box-shadow 0.15s ease;
+}
+
+.form-field input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(62, 201, 154, 0.18);
+}
+
+.form-field input.input-error,
+.form-field select.input-error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(224, 90, 90, 0.12);
+}
+
+.field-error {
+  font-size: 11.1px;
+  color: var(--error);
+  margin-top: 2px;
+}
+
+.form-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234BA888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+.form-field--submit { margin-top: 4px; }
+
+#btn-add {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent-btn);
+  border: none;
+  border-radius: var(--input-radius);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  box-shadow: 0 4px 14px rgba(62, 201, 154, 0.30);
+  transition: opacity 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+#btn-add:hover { opacity: 0.92; box-shadow: 0 6px 18px rgba(62, 201, 154, 0.40); }
+#btn-add:active { transform: scale(0.98); }
+
+/* ============================================================
+   8. Total Card
+   ============================================================ */
+.total-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.total-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.total-card__amount {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  color: var(--text-primary);
+  line-height: 1;
+  transition: color var(--transition);
+}
+
+.total-card__count {
+  font-size: 13.3px;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+/* Shared: month select + sort select */
+#month-select,
+.tx-sort {
+  background: var(--input-bg);
+  border: var(--input-border);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13.3px;
+  font-weight: 500;
+  padding: 7px 28px 7px 10px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234BA888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+#month-select:focus,
+.tx-sort:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(62, 201, 154, 0.18);
+}
+
+/* ============================================================
+   9. Transaction List
+   ============================================================ */
+.tx-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tx-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tx-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 2px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--input-border);
+  transition: border-color var(--transition);
+}
+
+.tx-item:last-child { border-bottom: none; }
+
+.tx-item__left {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.tx-item__meta {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Right column: amount + delete button side by side, centered */
+.tx-item__right {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.tx-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--transition);
+}
+
+.tx-badge {
+  display: inline-block;
+  font-size: 11.1px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tx-date {
+  font-size: 11.1px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.tx-amount {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+/* Delete button — outline style in error color */
+.tx-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: 1.5px solid var(--error);
+  border-radius: 8px;
+  color: var(--error);
+  cursor: pointer;
+  font-size: 11.1px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.tx-delete:hover {
+  background: var(--error);
+  color: #fff;
+}
+
+.tx-delete:active { transform: scale(0.93); }
+
+.tx-empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  transition: color var(--transition);
+}
+
+/* ============================================================
+   10. Pagination
+   ============================================================ */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.page-btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  background: var(--input-bg);
+  border: var(--input-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13.3px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.page-btn:hover {
+  background: rgba(62, 201, 154, 0.15);
+  border-color: var(--accent);
+}
+
+.page-btn--active {
+  background: var(--accent-btn);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 700;
+}
+
+.page-btn--nav { font-size: 16px; }
+
+.page-btn--nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pagination__info {
+  font-size: 13.3px;
+  color: var(--text-secondary);
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   11. Chart Section
+   ============================================================ */
+#chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto 16px;
+}
+
+#spending-chart {
+  width: 100% !important;
+  height: auto !important;
+}
+
+.chart-empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  transition: color var(--transition);
+}
+
+.chart-fallback {
+  font-size: 13.3px;
+  color: var(--text-secondary);
+  padding: 8px 0;
+  transition: color var(--transition);
+}
+
+/* Legend */
+.chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-category {
+  font-size: 13.3px;
+  font-weight: 500;
+  color: var(--text-primary);
+  flex: 1;
+  transition: color var(--transition);
+}
+
+/* Amount and percentage pushed to the right */
+.legend-amount {
+  font-size: 13.3px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: right;
+  transition: color var(--transition);
+}
+
+.legend-pct {
+  font-size: 11.1px;
+  color: var(--text-secondary);
+  min-width: 42px;
+  text-align: right;
+  transition: color var(--transition);
+}
+
+/* ============================================================
+   12. Toast
+   ============================================================ */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  background: var(--text-primary);
+  color: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13.3px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.toast.toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+  .toast {
+    top: auto;
+    bottom: 20px;
+    right: 16px;
+    left: 16px;
+    text-align: center;
+    transform: translateY(8px);
+  }
+
+  .toast.toast--visible {
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   13. Confirmation Modal
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.modal-overlay.modal--visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+  padding: 28px 24px 20px;
+  max-width: 380px;
+  width: 100%;
+  transform: scale(0.95);
+  transition: transform 0.2s ease;
+}
+
+.modal-overlay.modal--visible .modal {
+  transform: scale(1);
+}
+
+.modal__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.modal__body {
+  font-size: 13.3px;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.modal__body strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.modal__btn {
+  padding: 9px 20px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13.3px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.12s ease, background 0.15s ease;
+}
+
+.modal__btn:active { transform: scale(0.97); }
+
+.modal__btn--cancel {
+  background: var(--input-bg);
+  border: var(--input-border);
+  color: var(--text-primary);
+}
+
+.modal__btn--cancel:hover { background: rgba(62, 201, 154, 0.12); }
+
+.modal__btn--delete {
+  background: var(--error);
+  border: none;
+  color: #fff;
+}
+
+.modal__btn--delete:hover { opacity: 0.88; }
+
+/* ============================================================
+   14. Desktop layout — @media (min-width: 768px)
+   ============================================================ */
+@media (min-width: 768px) {
+  .app-main { padding: 24px 20px; }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "total  total"
+      "form   form"
+      "chart  list";
+    gap: 20px;
+  }
+
+  .total-section  { grid-area: total; }
+  .form-section   { grid-area: form; }
+  .chart-section  { grid-area: chart; }
+  .list-section   { grid-area: list; }
+
+  .form-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .form-field { flex: 1 1 160px; min-width: 120px; }
+
+  .form-field--submit {
+    flex: 1 1 100%;
+    margin-top: 0;
+  }
+
+  .total-card__amount { font-size: 48px; }
+
+  #chart-container { max-width: 180px; }
+}
+
+/* ============================================================
+   15. Utility / Accessibility
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.card,
+.app-header,
+.theme-toggle-btn,
+input,
+select,
+button {
+  transition-property: background, border-color, color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(62, 201, 154, 0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(62, 201, 154, 0.55); }
